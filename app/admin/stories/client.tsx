@@ -9,6 +9,7 @@ import {
   deleteStory,
   toggleStoryPublish,
 } from '@/lib/actions/stories'
+import { ImageUpload } from '@/components/image-upload'
 import { formatDateShort } from '@/lib/utils'
 import type { Story, StoryCategory } from '@/types'
 
@@ -267,6 +268,14 @@ export function StoriesClient({ stories }: { stories: Story[] }) {
                 </div>
               )}
 
+              <ImageUpload
+                bucket="stories"
+                value={form.cover_image_url}
+                onChange={(url) => setForm((f) => ({ ...f, cover_image_url: url }))}
+                label="Cover Image"
+                aspectRatio="video"
+              />
+
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] uppercase tracking-[0.15em] text-ash mb-1.5">
@@ -301,30 +310,19 @@ export function StoriesClient({ stories }: { stories: Story[] }) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[10px] uppercase tracking-[0.15em] text-ash mb-1.5">Category</label>
-                  <select
-                    value={form.category}
-                    onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as StoryCategory }))}
-                    className="w-full px-3 py-2.5 text-sm bg-paper/5 border border-paper/10 text-paper focus:outline-none focus:border-blood transition-colors duration-200"
-                  >
-                    {categories.map((cat) => (
-                      <option key={cat} value={cat} className="bg-[#0f0f0f]">
-                        {cat.charAt(0).toUpperCase() + cat.slice(1)}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[10px] uppercase tracking-[0.15em] text-ash mb-1.5">Cover Image URL</label>
-                  <input
-                    value={form.cover_image_url}
-                    onChange={(e) => setForm((f) => ({ ...f, cover_image_url: e.target.value }))}
-                    className="w-full px-3 py-2.5 text-sm bg-paper/5 border border-paper/10 text-paper placeholder-ash/40 focus:outline-none focus:border-blood transition-colors duration-200"
-                    placeholder="https://…"
-                  />
-                </div>
+              <div>
+                <label className="block text-[10px] uppercase tracking-[0.15em] text-ash mb-1.5">Category</label>
+                <select
+                  value={form.category}
+                  onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as StoryCategory }))}
+                  className="w-full px-3 py-2.5 text-sm bg-paper/5 border border-paper/10 text-paper focus:outline-none focus:border-blood transition-colors duration-200"
+                >
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat} className="bg-[#0f0f0f]">
+                      {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>

@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { Plus, Pencil, Trash2, Search, X, Loader2 } from 'lucide-react'
 import { createProduct, updateProduct, deleteProduct, toggleProductStock } from '@/lib/actions/products'
+import { ImageUpload } from '@/components/image-upload'
 import { formatPrice } from '@/lib/utils'
 import type { Product, StockStatus } from '@/types'
 
@@ -284,15 +285,13 @@ export function ShopClient({ products }: { products: Product[] }) {
                 </div>
               )}
 
-              <div>
-                <label className="block text-[10px] uppercase tracking-[0.15em] text-ash mb-1.5">Image URL</label>
-                <input
-                  value={form.main_image_url}
-                  onChange={(e) => setForm((f) => ({ ...f, main_image_url: e.target.value }))}
-                  className="w-full px-3 py-2.5 text-sm bg-paper/5 border border-paper/10 text-paper placeholder-ash/40 focus:outline-none focus:border-blood transition-colors duration-200"
-                  placeholder="https://… (Supabase Storage URL)"
-                />
-              </div>
+              <ImageUpload
+                bucket="products"
+                value={form.main_image_url}
+                onChange={(url) => setForm((f) => ({ ...f, main_image_url: url }))}
+                label="Product Image"
+                aspectRatio="portrait"
+              />
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
