@@ -5,7 +5,7 @@
   --color-ink: #0a0a0a;
   --color-paper: #f5f4f0;
   --color-chalk: #ffffff;
-  --color-blood: #c8102e;
+  --color-blood: #ffb900;
   --color-ash: #6b6b6b;
   --color-smoke: #d4d4d0;
 
@@ -67,8 +67,8 @@ body {
 
 /* Selection */
 ::selection {
-  background: #c8102e;
-  color: #f5f4f0;
+  background: #ffb900;
+  color: #0a0a0a;
 }
 
 /* Image hover reveal utility */
