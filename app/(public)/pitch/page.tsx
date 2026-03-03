@@ -60,9 +60,14 @@ export default function PitchPage() {
   const selectedCategory = watch('category')
 
   async function onSubmit(data: PitchFormData) {
-    // Wire to Supabase server action when backend is configured
-    await new Promise((r) => setTimeout(r, 800))
-    console.log('Pitch submitted:', data)
+    const { submitPitch } = await import('@/lib/actions/pitches')
+    await submitPitch({
+      sender_name: data.sender_name,
+      email: data.email,
+      category: data.category,
+      message: data.message,
+      portfolio_url: data.portfolio_url || undefined,
+    })
     setSubmitted(true)
   }
 
